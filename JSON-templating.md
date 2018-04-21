@@ -10,3 +10,56 @@ Mockoon also supports the following template helpers which are directly linked t
 `hostname`: get request hostname  
 `ip`: get request IP address  
 `method `: get request method (GET, PUT, POST, etc.) 
+
+This allows you to write following type of content:
+ 
+```
+Declared route: GET /user/:id
+
+Body:
+{
+  "userId": "{{urlParam 'id'}}",
+  "name": "{{queryParam 'name'}}",
+  "lang": "{{{header 'Accept-Language'}}}",
+  "ip": "{{ip}}",
+  "method": "{{method}}",
+  "hostname": "{{hostname}}",
+  "friends": [
+    {{#repeat 2}}
+    {
+      "id": {{@index}},
+      "name": "{{firstName}} {{lastName}}"
+    }
+    {{/repeat}}
+  ]
+}
+```
+
+Result: 
+
+```json
+Request: GET /user/123456?name=john
+Accept-Language: fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7
+
+Body response:
+{
+  "userId": "5",
+  "name": "john",
+  "lang": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
+  "ip": "::1",
+  "method": "GET",
+  "hostname": "localhost",
+  "friends": [
+    {
+      "id": 0,
+      "name": "Stephen Bradbury"
+    },
+    {
+      "id": 1,
+      "name": "Warren Caffey"
+    }
+  ]
+}
+```
+
+Please note the triple curly braces used for the header in order to avoid escaping of special characters like '='.
