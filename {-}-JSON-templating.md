@@ -2,6 +2,13 @@ Body with type `application/json` supports templating. It's based on Dummy JSON 
 `repeat`, `int`, `date`, `title`, `firstname`, `company`, `latitude`, etc.
 Check their documentation for more information on how to use them.
 
+I added some more helpers: 
+
+- `array 'item1' 'item2' 'item3'`: create an array from items (to be used in the next helpers oneOf, someOf)  
+- `oneOf (array 'item1' 'item2' 'item3')`: select a random item in the array passed in parameters  
+- `someOf (array 'item1' 'item2' 'item3') x y`: select x to y random items in the array passed in parameters  
+- `#switch ... #case ... #default`: select content depending on a variable, like a normal switch :) (see example below)  
+
 Mockoon also supports the following template helpers which are directly linked to the request:
 
 - `urlParam 'paramName1'`: get a param from the URL **/:paramName1/:paramName2**  
@@ -31,7 +38,15 @@ Body:
       "name": "{{firstName}} {{lastName}}"
     }
     {{/repeat}}
-  ]
+  ], 
+  "oneItem": "{{oneOf (array 'item1' 'item2' 'item3')}}", 
+  "someItems": "{{someOf (array 'item1' 'item2' 'item3') 1 2}}",
+  "userName": 
+    {{#switch (urlParam 'id')}}
+        {{#case "1"}}"John"{{/case}}
+        {{#case "2"}}"Jack"{{/case}}
+        {{#default}}"Peter"{{/default}}
+    {{/switch}}
 }
 ```
 
@@ -58,7 +73,10 @@ Body response:
       "id": 1,
       "name": "Warren Caffey"
     }
-  ]
+  ],
+  "oneItem":"item1",
+  "someItems":"item2",
+  "userName":"John"
 }
 ```
 
