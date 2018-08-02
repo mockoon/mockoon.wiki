@@ -26,8 +26,8 @@ Declared route: GET /user/:id
 Body:
 {
   "userId": "{{urlParam 'id'}}",
-  "name": "{{queryParam 'name'}}",
-  "lang": "{{{header 'Accept-Language'}}}",
+  "name": "{{queryParam 'name' 'John'}}",
+  "lang": "{{{header 'Accept-Language' 'en'}}}",
   "ip": "{{ip}}",
   "method": "{{method}}",
   "hostname": "{{hostname}}",
