@@ -12,8 +12,8 @@ I added some more helpers:
 Mockoon also supports the following template helpers which are directly linked to the request:
 
 - `urlParam 'paramName1'`: get a param from the URL **/:paramName1/:paramName2**  
-- `queryParam 'param1'`: get a param from the query string **?param1=xxx&param2=yyy**  
-- `header 'Header-Name'`: get content from any request header  
+- `queryParam 'param1' 'default value'`: get a param from the query string **?param1=xxx&param2=yyy** or a default value if param is not present  
+- `header 'Header-Name' 'default value'`: get content from any request header or a default value if header is not present  
 - `hostname`: get request hostname  
 - `ip`: get request IP address  
 - `method `: get request method (GET, PUT, POST, etc.) 

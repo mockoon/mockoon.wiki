@@ -6,14 +6,14 @@ Currently Mockoon only supports import/export in Mockoon's own format. More form
 
 ## Full import/export
 
-All environments can be exported to and imported from as a JSON file.
+All environments can be exported to and imported from a JSON file.
 
 Environments imported from a file will be added at the end of the list of environments. No data will be overwritten even if environments share the same name.
 
 ## Clipboard environments/routes import/export
 
 By right clicking on each environment or route, its corresponding JSON can be copied to the clipboard to be easily shared.
-Importing from the clipboard (in the Import/Export menu) will add the environment at the end of the environment list or the route at the end of the currently active environment's routes list. 
+Importing from the clipboard (in the Import/Export menu) will add the environment at the end of the environment list or the route at the end of the currently active environment's routes list.  
 When you import a route and have no environment an empty one will be created.
 
 

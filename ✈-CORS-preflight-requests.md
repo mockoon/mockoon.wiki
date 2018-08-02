@@ -1,4 +1,4 @@
-When CORS setting is enabled Mockoon will respond with the following headers and status 200 to [CORS preflight OPTIONS requests](https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request) which are not catched by a route:
+When CORS setting is enabled for an environment, Mockoon will respond with the following headers and status 200 to all [CORS preflight OPTIONS requests](https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request) which are not catched by an OPTIONS route:
 
 ```
 Access-Control-Allow-Origin: *
