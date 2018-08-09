@@ -11,6 +11,7 @@ I added some more helpers:
 
 Mockoon also supports the following template helpers which are directly linked to the request:
 
+- `body 'path' 'default value'`: get a path from a request body JSON. Path has the following form: **key.0.key.5.key** (syntax is based on [NPM `object-path` package](https://github.com/mariocasciaro/object-path))  
 - `urlParam 'paramName1'`: get a param from the URL **/:paramName1/:paramName2**  
 - `queryParam 'param1' 'default value'`: get a param from the query string **?param1=xxx&param2=yyy** or a default value if param is not present  
 - `header 'Header-Name' 'default value'`: get content from any request header or a default value if header is not present  
@@ -20,7 +21,7 @@ Mockoon also supports the following template helpers which are directly linked t
 
 This allows you to write following type of content:
  
-```
+```json
 Declared route: GET /user/:id
 
 Body:
@@ -28,6 +29,7 @@ Body:
   "userId": "{{urlParam 'id'}}",
   "name": "{{queryParam 'name' 'John'}}",
   "lang": "{{{header 'Accept-Language' 'en'}}}",
+  "elementTitle": "{{body 'elements.0.title' 'default'}}",
   "ip": "{{ip}}",
   "method": "{{method}}",
   "hostname": "{{hostname}}",
@@ -53,14 +55,21 @@ Body:
 Result: 
 
 ```json
-Request: GET /user/123456?name=john
+Request: 
+GET /user/123456?name=john
 Accept-Language: fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7
+Body:
+{
+  "element": [{"title": "My title"}]
+}
 
-Body response:
+
+Response:
 {
   "userId": "5",
   "name": "john",
   "lang": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
+  "elementTitle": "My title",
   "ip": "::1",
   "method": "GET",
   "hostname": "localhost",
