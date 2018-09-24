@@ -11,7 +11,7 @@ I added some more helpers:
 
 Mockoon also supports the following template helpers which are directly linked to the request:
 
-- `body 'path' 'default value'`: get a path from a request body JSON. Path has the following form: **key.0.key.5.key** (syntax is based on [NPM `object-path` package](https://github.com/mariocasciaro/object-path)). This helper will only be parsed if the request has the `application/json` `Content-Type`.  
+- `body 'path' 'default value'`: get a path from a request body JSON. Path has the following form: **key.0.key.5.key** (syntax is based on [NPM `object-path` package](https://github.com/mariocasciaro/object-path)). This helper will only look for the property in the body if the request has the `application/json` `Content-Type`, otherwise the default value will be shown.  
 - `urlParam 'paramName1'`: get a param from the URL **/:paramName1/:paramName2**  
 - `queryParam 'param1' 'default value'`: get a param from the query string **?param1=xxx&param2=yyy** or a default value if param is not present  
 - `header 'Header-Name' 'default value'`: get content from any request header or a default value if header is not present  
