@@ -1,5 +1,5 @@
 Body and headers supports templating. It's based on Dummy JSON which offers a [wide range of helpers](https://github.com/webroo/dummy-json#available-helpers): 
-`repeat`, `int`, `date`, `title`, `firstname`, `company`, `latitude`, etc.
+`repeat`, `int`, `float`, `date`, `time`, `title`, `firstname`, `lastname`, `company`, `latitude`, `longitude`, `domain`, `TLD`, `email`, `street`, `city`, `country`, `phone`, `color`, `hexColor`, `guid`, `ipv4`, `ipv6`, `lorem`, `lowercase`, `uppercase`, etc.
 Check their documentation for more information on how to use them.
 
 Some more helpers have been added to Mockoon: 
