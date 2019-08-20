@@ -1,3 +1,7 @@
+## This wiki page is deprecated. Please check [this tutorial](https://mockoon.com/tutorial/import-export-environments-routes/) on the official website.
+
+---
+
 Starting with v1.0.0 Mockoon has a new import/export feature.
 
 ## Format
